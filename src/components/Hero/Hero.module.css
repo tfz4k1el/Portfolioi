@@ -1,0 +1,71 @@
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Align bottom like many modern portfolios, or center? Let's go with Center-Left alignment */
+    justify-content: center;
+    gap: 1rem;
+    padding-bottom: 4rem;
+}
+
+.mainHeading {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 8rem);
+    /* Massive responsive text */
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.subContent {
+    display: flex;
+    flex-direction: column;
+    /* gap: 0rem; */
+    max-width: 600px;
+    animation: fadeIn 1s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.5s;
+}
+
+.name {
+    font-family: var(--font-display-bold);
+    font-size: 1.25rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.intro {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.highlight {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 60vh;
+        /* Slightly smaller on mobile to show content */
+        padding-top: 4rem;
+    }
+}

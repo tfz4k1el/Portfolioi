@@ -1,0 +1,76 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 1.5rem 2rem;
+    background-color: transparent;
+    /* Initially transparent or same as bg */
+    display: flex;
+    justify-content: center;
+    /* Center content to make pill transition easier */
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-bottom: 1px solid transparent;
+}
+
+.scrolled {
+    top: 1rem;
+    width: fit-content;
+    min-width: 300px;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    /* Centering trick with absolute/fixed width */
+    padding: 0.75rem 2rem;
+    background-color: rgba(22, 22, 22, 0.85);
+    /* Slightly transparent card bg */
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    border: 1px solid #333;
+}
+
+.navList {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navItem {
+    position: relative;
+}
+
+.navLink {
+    font-family: var(--font-display-bold);
+    font-size: 1rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.navLink:hover {
+    color: #fff;
+}
+
+.navLink:hover::after {
+    width: 100%;
+}

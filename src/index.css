@@ -1,0 +1,93 @@
+/* Fonts */
+@font-face {
+  font-family: 'Ndot-55';
+  src: url('./assets/fonts/Ndot55-Regular.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Ndot-57';
+  src: url('./assets/fonts/Ndot57-Regular.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'NType-82';
+  src: url('./assets/fonts/NType82-Regular.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Lettera-Mono';
+  src: url('./assets/fonts/LetteraMonoLL-Regular.otf') format('opentype');
+}
+
+:root {
+  /* Colors */
+  --bg-color: #0c0c0c;
+  --card-bg: #161616;
+  --text-primary: #F0F0F0;
+  --text-secondary: #B0B0B0;
+  --accent-color: #D71920;
+  /* Nothing Red */
+
+  /* Typography */
+  --font-display: 'Ndot-55', sans-serif;
+  --font-display-bold: 'Ndot-57', sans-serif;
+  --font-body: 'NType-82', sans-serif;
+  --font-mono: 'Lettera-Mono', monospace;
+
+  /* Spacing */
+  --gap-size: 2rem;
+  --page-padding: 4rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Defaults */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  margin: 0 0 1rem 0;
+  letter-spacing: 0.05em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Utilities */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 1.5rem;
+  }
+}

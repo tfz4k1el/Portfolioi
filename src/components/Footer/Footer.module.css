@@ -1,0 +1,45 @@
+.footer {
+    margin-top: 6rem;
+    padding: 4rem 0;
+    border-top: 1px dotted #333;
+    /* Dotted line fits Nothing aesthetic (dot matrix) */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.link {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    /* Large links */
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.link:hover {
+    color: var(--accent-color);
+}
+
+.copyright {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #444;
+    margin-top: auto;
+}

@@ -1,0 +1,16 @@
+.portfolioGrid {
+    display: grid;
+    /* Creates 3 equal columns that stack on mobile, matches temp.html design */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--gap-size);
+    align-items: start;
+    /* Allows cards to have their own natural height */
+    margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    .portfolioGrid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
