@@ -1,0 +1,115 @@
+.card {
+    height: 512px;
+    color: var(--text-primary);
+    padding: 24px 0px;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    font-family: var(--font-body);
+    gap: 2rem;
+    overflow: hidden;
+}
+
+.left {
+    margin: 0px;
+    padding: 0px;
+    height: 100%;
+    min-height: 0;
+}
+
+.tags {
+    display: flex;          
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-caps);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.dot {
+    color: var(--text-secondary);
+    font-size: 0.6rem;
+    transition: color 0.3s ease;
+}
+.card:hover .dot {
+    color: var(--accent-color);
+}
+
+.title {
+    font-family: var(--font-body);
+    font-size: 1.8rem;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    text-transform: none;
+}
+
+.roleLabel {
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.description {
+    font-family: var(--font-mono);
+    font-size: var(--mono-text-size);
+    line-height: var(--mono-line-height);
+    letter-spacing: var(--mono-letter-spacing);
+    font-weight: var(--mono-font-weight);
+    color: var(--text-secondary);
+}
+
+.right {
+    display: flex;
+    position: relative;
+    height: 100%; 
+    min-height: 0;
+}
+
+.desktopImage {
+    position: absolute;
+    left: 0;
+    width: 70%; 
+    top: 100%;
+    transform: translateY(-100%);
+    transition-property: top, transform;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-duration: 0.6s;
+}
+
+.mobileImage {
+    position: absolute;
+    right: 0;
+    width: 28%; 
+    top: 0;
+    transform: translateY(0%);
+    transition-property: top, transform;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-duration: 0.6s;
+}
+
+
+.card:hover .desktopImage {
+    top: 0%;
+    transform: translateY(0%);
+}
+
+.card:hover .mobileImage {
+    /* Move to Bottom */
+    top: 100%;
+    transform: translateY(-100%);
+}
+
+
+@media (max-width: 1024px) {
+    .card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        
+    }
+    
+    .visual {
+        height: 400px;
+        padding: 1rem;
+    }
+}

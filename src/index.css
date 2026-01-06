@@ -19,6 +19,11 @@
   src: url('./assets/fonts/LetteraMonoLL-Regular.otf') format('opentype');
 }
 
+@font-face {
+  font-family: 'Ndot57Caps-Regular';
+  src: url('./assets/fonts/Ndot57Caps-Regular.otf') format('opentype');
+}
+
 :root {
   /* Colors */
   --bg-color: #0c0c0c;
@@ -26,13 +31,19 @@
   --text-primary: #F0F0F0;
   --text-secondary: #B0B0B0;
   --accent-color: #D71920;
-  /* Nothing Red */
 
   /* Typography */
   --font-display: 'Ndot-55', sans-serif;
   --font-display-bold: 'Ndot-57', sans-serif;
   --font-body: 'NType-82', sans-serif;
   --font-mono: 'Lettera-Mono', monospace;
+  --font-caps: 'Ndot57Caps-Regular',sans-serif;
+
+/* Typography Adjustments for Mono (BASED ON IMAGE) */
+  --mono-text-size: 0.9rem;
+  --mono-line-height: 1.125rem;
+  --mono-font-weight: 400;
+  --mono-letter-spacing: -0.05em;
 
   /* Spacing */
   --gap-size: 2rem;

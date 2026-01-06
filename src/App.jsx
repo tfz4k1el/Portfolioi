@@ -3,7 +3,10 @@ import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import Footer from './components/Footer/Footer';
 import Card from './components/Card/Card';
+import WideCard from './components/WideCard/WideCard';
 import styles from './App.module.css';
+import desktopImg from './assets/images/Homepage Desktop.jpg';
+import mobileImg from './assets/images/Mobile view Calendar.jpg';
 
 export default function App() {
   const projects = [
@@ -38,23 +41,35 @@ export default function App() {
       description: "Another example with a much longer description to demonstrate how the layout handles variable amounts of text content without breaking the grid structure. The width remains equal to the others, but the height grows naturally, adhering to the 'Nothing' philosophy of honest layout."
     }
   ];
-
+  
   return (
     <div className="container">
-      <Navbar />
-      <section id="about">
-        <Hero />
-      </section>
-
-      <main id="portfolio" className={styles.portfolioGrid}>
-        {projects.map((project, index) => (
-          <Card key={index} {...project} />
-        ))}
-      </main>
-
-      <div id="contact">
-        <Footer />
-      </div>
+    <Navbar />
+    <section id="about">
+    <Hero />
+    </section>
+    
+    <main id="portfolio" style={{ display: 'flex', flexDirection: 'column' }}>
+    <WideCard
+    title="BLU Studio: E-commerce Booking Platform"
+    role="UI/UX Designer"
+    description="Novel brand shoot ecosystem for Blu Studios, featuring interactive  moodboards, real-time model selection, and dynamic cost calculation. Designed and built the complete, fully responsive booking platform user flow and interface.The system allows clients to easily filter, select, and book available slots, shoot types, and models (see attached image for preview).Prioritized reducing user friction through ground-up flow design and easy sorting, directly accelerating users to the advance payment screen.Impact: Successfully enabled digital monetization and automated slot reservation."
+    tags={["B2B", "WEB"]}
+    desktopImg={desktopImg}
+    mobileImg={mobileImg}
+    link="#"
+    />
+    
+    <div className={styles.portfolioGrid}>
+    {projects.map((project, index) => (
+      <Card key={index} {...project} />
+    ))}
+    </div>
+    </main>
+    
+    <div id="contact">
+    <Footer />
+    </div>
     </div>
   );
 }
