@@ -16,7 +16,6 @@ const WideCard = ({
         <div className={styles.tags}>
             {tags.map((tag, index) => (
               <span key={index} className={styles.tag}>
-                {index > 0 && <span className={styles.dot}>●</span>}
                 {tag}
               </span>
             ))}

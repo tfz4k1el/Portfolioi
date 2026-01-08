@@ -1,6 +1,6 @@
 .card {
     height: 512px;
-    color: var(--text-primary);
+    color: var(--text-secondary);
     padding: 24px 0px;
     display: grid;
     grid-template-columns: 1fr 1.3fr;
@@ -17,20 +17,31 @@
 }
 
 .tags {
-    display: flex;          
+    display: flex; 
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-caps);
     font-size: 0.875rem;
     color: var(--text-secondary);
+    margin-bottom: 2rem;
 }
 
-.dot {
-    color: var(--text-secondary);
-    font-size: 0.6rem;
-    transition: color 0.3s ease;
+.tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.card:hover .dot {
+
+.tag:not(:first-child)::before {
+    content: '●';
+    margin: 0rem;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+    padding-right: 0.5rem;
+}
+
+.card:hover .tag:not(:first-child)::before {
     color: var(--accent-color);
 }
 
@@ -38,14 +49,13 @@
     font-family: var(--font-body);
     font-size: 1.8rem;
     line-height: 1.1;
-    color: var(--text-primary);
+    /* color: var(--text-primary); */
     margin-bottom: 2rem;
     text-transform: none;
 }
 
 .roleLabel {
     font-family: var(--font-mono);
-    color: var(--text-secondary);
     margin-bottom: 1.5rem;
     font-size: 0.9rem;
 }
@@ -56,7 +66,6 @@
     line-height: var(--mono-line-height);
     letter-spacing: var(--mono-letter-spacing);
     font-weight: var(--mono-font-weight);
-    color: var(--text-secondary);
 }
 
 .right {
@@ -104,12 +113,31 @@
 @media (max-width: 1024px) {
     .card {
         grid-template-columns: 1fr;
-        min-height: auto;
-        
+        height: auto;
+        padding: 2rem 1.5rem; /* Add horizontal padding for smaller screens */
     }
     
-    .visual {
-        height: 400px;
-        padding: 1rem;
+    .right {
+        width: 100%;
+        height: 350px; /* Reduced slightly for better mobile fit */
+        margin-top: 1rem;
+        overflow: hidden;
+        /* Re-center images if needed or keep edge alignment */
+    }
+
+    .desktopImage {
+        width: 65%; /* Slightly adjust to ensure it fits well */
+    }
+    
+    .mobileImage {
+        width: 30%;
+    }
+}
+@media (max-width: 480px) {
+    .right {
+        height: 250px; /* Even smaller for phones */
+    }
+    .title {
+        font-size: 1.5rem; /* Scale down text */
     }
 }
