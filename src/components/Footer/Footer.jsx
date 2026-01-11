@@ -6,9 +6,9 @@ export default function Footer() {
         <footer className={styles.footer}>
             <div className={styles.column}>
                 <div className={styles.label}>Connect</div>
-                <a href="mailto:hafiz@example.com" className={styles.link}>Email</a>
-                <a href="#" className={styles.link}>LinkedIn</a>
-                <a href="#" className={styles.link}>Instagram</a>
+                <a href="mailto:hafizyoosuf012@gmail.com" className={styles.link}>Email</a>
+                <a href="https://www.linkedin.com/in/hafiz-yoosuf-348035325" className={styles.link}>LinkedIn</a>
+                <a href="https://www.instagram.com/z4rchx/" className={styles.link}>Instagram</a>
             </div>
 
             <div className={styles.column}>

@@ -7,6 +7,11 @@ import WideCard from './components/WideCard/WideCard';
 import styles from './App.module.css';
 import desktopImg from './assets/images/Homepage Desktop.jpg';
 import mobileImg from './assets/images/Mobile view Calendar.jpg';
+import vireLogin from './assets/images/Vire Login.jpg';
+import vireTicket from './assets/images/Vire Live Ticket.jpg';
+import vireClaimed from './assets/images/Vire Claimed.jpg';
+import vireYourTickets from './assets/images/Vire your Tickets.jpg';
+import vireBlend from './assets/images/Vire Blend.jpg';
 
 export default function App() {
   const projects = [
@@ -44,6 +49,7 @@ export default function App() {
   
   return (
     <div className="container">
+    <div className={styles.overlay} />
     <Navbar />
     <section id="about">
     <Hero />
@@ -51,15 +57,36 @@ export default function App() {
     
     <main id="portfolio" style={{ display: 'flex', flexDirection: 'column' }}>
     <WideCard
-    title="BLU Studio: E-commerce Booking Platform"
+    title="nxStudio: "
     role="UI/UX Designer"
-    description="Novel brand shoot ecosystem for Blu Studios, featuring interactive  moodboards, real-time model selection, and dynamic cost calculation. Designed and built the complete, fully responsive booking platform user flow and interface.The system allows clients to easily filter, select, and book available slots, shoot types, and models (see attached image for preview).Prioritized reducing user friction through ground-up flow design and easy sorting, directly accelerating users to the advance payment screen.Impact: Successfully enabled digital monetization and automated slot reservation."
+    description="a product validation and development planning tool for founders. It transforms messy ideas into structured, AI-ready development projects using the nxhuman framework."
     tags={["B2B", "WEB"]}
     desktopImg={desktopImg}
     mobileImg={mobileImg}
     link="#"
     />
-    
+    <WideCard
+    title="BLU Studio: E-commerce Booking Platform"
+    role="UI/UX Designer"
+    description="Designed and built a novel brand-shoot ecosystem for Blu Studios, delivering a fully responsive booking platform with interactive moodboards, real-time model selection, dynamic cost calculation, and seamless slot, shoot-type, and model filtering (see attached preview). The ground-up user-flow design minimized friction through intuitive sorting and accelerated users directly to advance payment, enabling digital monetization and fully automated slot reservation."
+    tags={["B2B", "WEB"]}
+    desktopImg={desktopImg}
+    mobileImg={mobileImg}
+    link="#"
+    />
+    <WideCard
+    title="Vire: PWA Experience"
+    role="Product Designer"
+    description="A mobile-first Progressive Web App designed for seamless ticket booking and event management. Features a highly optimized interface for touch interactions, real-time ticket validation, and an engaging user journey from discovery to access."
+    tags={["Mobile", "PWA"]}
+    mobileImages={[
+        [vireLogin, vireYourTickets], 
+        [vireClaimed, vireTicket],    
+        [vireBlend]
+    ]}
+    link="#"
+    />
+
     <div className={styles.portfolioGrid}>
     {projects.map((project, index) => (
       <Card key={index} {...project} />

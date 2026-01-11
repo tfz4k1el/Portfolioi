@@ -2,7 +2,20 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    width: 82%;
+    width: 90%;
+    position: relative;
+    padding: 1rem; /* Space for brackets */
+    background:
+        linear-gradient(to right, #fff 2px, transparent 2px) 0 0,
+        linear-gradient(to bottom, #fff 2px, transparent 2px) 0 0,
+        linear-gradient(to left, #fff 2px, transparent 2px) 100% 0,
+        linear-gradient(to bottom, #fff 2px, transparent 2px) 100% 0,
+        linear-gradient(to right, #fff 2px, transparent 2px) 0 100%,
+        linear-gradient(to top, #fff 2px, transparent 2px) 0 100%,
+        linear-gradient(to left, #fff 2px, transparent 2px) 100% 100%,
+        linear-gradient(to top, #fff 2px, transparent 2px) 100% 100%;
+    background-repeat: no-repeat;
+    background-size: 15px 15px; /* Length of the bracket arms */
 }
 
 .cardHeader {

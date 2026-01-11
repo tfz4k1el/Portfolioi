@@ -96,7 +96,9 @@ button {
   margin: 0 auto;
   padding: 0 var(--page-padding);
 }
-
+.portfolio{
+  gap: 2rem;
+}
 @media (max-width: 768px) {
   :root {
     --page-padding: 1.5rem;

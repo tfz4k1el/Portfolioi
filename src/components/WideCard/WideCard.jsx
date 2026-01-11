@@ -6,6 +6,7 @@ const WideCard = ({
   description,
   desktopImg,
   mobileImg,
+  mobileImages, // Array of 3 image URLs (or nested arrays for stacks)
   tags,
   desktopScrollDuration = "2s",
   mobileScrollDuration = "2.5s"
@@ -28,18 +29,37 @@ const WideCard = ({
       </div>
 
       <div className={styles.right}>
-        <img
-            src={desktopImg}
-            alt="Desktop Preview"
-            className={styles.desktopImage}
-            style={{ transitionDuration: desktopScrollDuration }}
-        />
-        <img
-            src={mobileImg}
-            alt="Mobile Preview"
-            className={styles.mobileImage}
-            style={{ transitionDuration: mobileScrollDuration }}
-        />
+        {mobileImages ? (
+            <div className={styles.scrollGrid}>
+                {mobileImages.map((column, colIndex) => {
+                    const images = Array.isArray(column) ? column : [column];
+                    return (
+                        <div key={colIndex} className={styles.scrollColumn}>
+                            <div className={styles.slideTrack}>
+                                {images.map((src, imgIndex) => (
+                                    <img key={imgIndex} src={src} className={styles.scrollImage} alt="" />
+                                ))}
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+        ) : (
+            <>
+                <img
+                    src={desktopImg}
+                    alt="Desktop Preview"
+                    className={styles.desktopImage}
+                    style={{ transitionDuration: desktopScrollDuration }}
+                />
+                <img
+                    src={mobileImg}
+                    alt="Mobile Preview"
+                    className={styles.mobileImage}
+                    style={{ transitionDuration: mobileScrollDuration }}
+                />
+            </>
+        )}
       </div>
     </div>
   );
