@@ -17,26 +17,31 @@
 }
 
 .label {
-    font-family: var(--typo-uiLabel-font-family);
-    font-size: var(--typo-uiLabel-font-size);
-    line-height: var(--typo-uiLabel-line-height);
-    font-weight: var(--typo-uiLabel-font-weight);
+    font-family: var(--font-mono);
+    font-size: 0.75rem; /* 12px - better grid alignment, still readable */
+    /* Optimized for Lettera-Mono at 12px - small uppercase label */
+    /* 12px * 1.5 = 18px -> rounded to 20px = 1.25rem for better spacing */
+    line-height: 1.25rem;
+    letter-spacing: var(--tracking-wide); /* 0.02em - slightly wider for small uppercase */
     color: #666;
-    text-transform: var(--typo-uiLabel-text-transform);
-    margin-bottom: var(--space-s);
-    letter-spacing: var(--typo-uiLabel-letter-spacing);
+    text-transform: uppercase;
+    margin-bottom: var(--space-s); /* 8px */
+    font-weight: var(--mono-font-weight);
+    font-variant-numeric: tabular-nums;
 }
 
 .link {
-    font-family: var(--typo-footerNav-font-family);
-    font-size: var(--typo-footerNav-font-size);
-    line-height: var(--typo-footerNav-line-height);
-    font-weight: var(--typo-footerNav-font-weight);
+    font-family: var(--font-display);
+    font-size: 1.5rem; /* 24px */
+    /* Optimized for Ndot-55 display font at 24px */
+    /* 24px * 1.3 = 31.2px -> rounded to 32px = 2rem for better readability */
+    line-height: 2rem;
     color: var(--text-primary);
     text-decoration: none;
-    letter-spacing: var(--typo-footerNav-letter-spacing);
-    text-transform: var(--typo-footerNav-text-transform);
     transition: color 0.2s;
+    /* Medium display text - normal tracking */
+    letter-spacing: var(--tracking-normal); 
+    font-weight: var(--font-weight-regular);
 }
 
 .link:hover {
@@ -45,9 +50,12 @@
 
 .copyright {
     font-family: var(--font-mono);
-    font-size: 0.8rem; /* 12.8px */
+    font-size: 0.75rem; /* 12px - better grid alignment */
+    /* Optimized for Lettera-Mono at 12px */
     line-height: 1.25rem; /* 20px */
+    letter-spacing: var(--mono-letter-spacing); /* 0em */
     color: #444;
     margin-top: auto;
+    font-weight: var(--mono-font-weight);
     font-variant-numeric: tabular-nums; /* Dates */
 }

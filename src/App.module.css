@@ -1,11 +1,12 @@
 .portfolioGrid {
     display: grid;
     /* Creates 3 equal columns that stack on mobile, matches temp.html design */
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: var(--gap-size);
+    /* Law 1: 350px? 352px (multiple of 4) is better. 22rem = 352px */
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); 
+    gap: 1.5rem; /* Defined in index.css as 32px standard */
     align-items: start;
     /* Allows cards to have their own natural height */
-    margin-top: 2rem;
+    margin-top: var(--space-l); /* 32px */
 }
 .overlay {
   position: fixed;
@@ -17,11 +18,12 @@
   pointer-events: none;
   mix-blend-mode: difference;
   background-image: radial-gradient(circle, white 1px, transparent 1px);
-  background-size: 6rem 6rem;
+  /* 6rem = 96px (multiple of 4). Good. */
+  background-size: 6.5rem 6.5rem;
 }
 @media (max-width: 768px) {
     .portfolioGrid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: var(--space-l); /* 32px (Was 1.5rem/24px - standardization) */
     }
 }

@@ -1,0 +1,17 @@
+/* Blog page styling adhering to Neuro-Aesthetic laws */
+.blogContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh; /* ample vertical rhythm */
+  padding: var(--space-l);
+  background-color: var(--bg-color); /* Fixed: use correct CSS variable */
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16px */
+  /* Optimized for NType-82 body font - matches body line height */
+  line-height: 1.625rem; /* 26px - consistent with body typography */
+  letter-spacing: var(--tracking-normal);
+  text-align: center;
+  font-weight: var(--font-weight-regular);
+}

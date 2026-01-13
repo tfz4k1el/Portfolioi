@@ -19,13 +19,16 @@
 }
 
 .cardHeader {
-    font-family: var(--typo-uiLabel-font-family);
-    font-size: var(--typo-uiLabel-font-size);
-    line-height: var(--typo-uiLabel-line-height);
-    font-weight: var(--typo-uiLabel-font-weight);
+    font-family: var(--font-display);
+    font-size: 0.875rem; /* 14px */
+    /* Optimized for Ndot-55 display font at 14px - uppercase label */
+    /* 14px * 1.5 = 21px -> rounded to 20px = 1.25rem for better spacing */
+    line-height: 1.25rem; 
     color: var(--accent-color);
-    text-transform: var(--typo-uiLabel-text-transform);
-    letter-spacing: var(--typo-uiLabel-letter-spacing);
+    text-transform: uppercase;
+    /* Uppercase tracking - wider spacing for small uppercase text */
+    letter-spacing: var(--tracking-widest); /* 0.08em */
+    font-weight: var(--font-weight-regular);
 }
 
 .imageContainer {
@@ -54,43 +57,46 @@
 }
 
 .title {
-    font-family: var(--typo-productHeading-font-family);
-    font-size: var(--typo-productHeading-font-size);
-    line-height: var(--typo-productHeading-line-height);
-    font-weight: var(--typo-productHeading-font-weight);
+    font-family: var(--font-display-bold);
+    font-size: 1.25rem; /* 20px */
+    /* Optimized for Ndot-57 display font at 20px */
+    /* 20px * 1.4 = 28px -> rounded to 28px = 1.75rem for better readability */
+    line-height: 1.75rem; 
     color: var(--text-primary);
     display: flex;
     align-items: center;
-    gap: var(--space-s);
-    letter-spacing: var(--typo-productHeading-letter-spacing);
-    text-transform: var(--typo-productHeading-text-transform);
+    gap: var(--space-s); /* 8px (Connection) */
+    /* Medium display text - normal to slightly tight tracking */
+    letter-spacing: var(--tracking-normal);
+    font-weight: var(--font-weight-bold);
 }
 
 .meta {
-    font-family: var(--typo-uiLabel-font-family);
-    font-size: var(--typo-uiLabel-font-size);
-    line-height: var(--typo-uiLabel-line-height);
-    font-weight: var(--typo-uiLabel-font-weight);
+    font-family: var(--font-mono);
+    /* Technical font for meta - Optimized for Lettera-Mono */
+    font-size: var(--mono-text-size); /* 0.875rem = 14px */
+    line-height: var(--mono-line-height); /* 1.375rem = 22px - optimized for mono */
+    letter-spacing: var(--mono-letter-spacing); /* 0em - monospace already fixed */
     color: var(--text-secondary);
-    letter-spacing: var(--typo-uiLabel-letter-spacing);
+    font-weight: var(--mono-font-weight);
+    /* Tabular Nums for consistent alignment */
     font-variant-numeric: tabular-nums;
 }
 
 .metaLabel {
-    font-weight: var(--typo-uiLabel-font-weight);
+    font-weight: var(--font-weight-bold);
     color: var(--text-primary);
-    text-transform: var(--typo-uiLabel-text-transform);
 }
 
 .description {
-    font-family: var(--typo-body-font-family);
-    font-size: var(--typo-body-font-size);
-    line-height: var(--typo-body-line-height);
-    font-weight: var(--typo-body-font-weight);
+    font-family: var(--font-body); /* Ensure body font is used */
+    font-size: 1rem; /* 16px */
+    /* Optimized for NType-82 body font */
+    line-height: 1.625rem; /* 26px - matches body line height for consistency */
+    letter-spacing: var(--tracking-normal); /* Normal spacing for body text */
     color: var(--text-secondary);
-    letter-spacing: var(--typo-body-letter-spacing);
-    text-transform: var(--typo-body-text-transform);
     text-align: justify;
-    max-width: 65ch;
+    max-width: 65ch; /* Optimal reading width */
     text-wrap: pretty;
+    font-weight: var(--font-weight-regular);
 }

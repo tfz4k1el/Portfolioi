@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
@@ -42,6 +43,9 @@ export default function Navbar() {
                     <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className={styles.navLink}>
                         Contact
                     </a>
+                </li>
+                <li className={styles.navItem}>
+                    <Link to="/blog" className={styles.navLink}>Blog</Link>
                 </li>
             </ul>
         </nav>

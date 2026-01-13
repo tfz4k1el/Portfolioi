@@ -10,14 +10,14 @@
 .mainHeading {
     font-family: var(--font-display);
     font-size: clamp(3rem, 10vw, 8rem);
-    /* Massive responsive text */
-    /* Law 2: Line Height Ceiling. 8rem = 128px. 1.25 -> 160px?? Too big. Headlines usually tighter. */
-    /* Hand-tune big display: 0.9 LH is fine but needs to sit on grid. */
-    line-height: 0.9; 
+    /* Massive responsive text - Optimized for Ndot-55 display font */
+    /* Very large display text needs tight line height and letter spacing */
+    line-height: 0.95; /* Slightly more breathing room than 0.9 for better readability */
     text-transform: uppercase;
     color: var(--text-primary);
     margin: 0;
-    letter-spacing: var(--tracking-tight); /* Law 3: -0.02em for large text */
+    letter-spacing: var(--tracking-tightest); /* -0.05em for very large display text */
+    font-weight: var(--font-weight-regular);
 }
 
 .subContent {
@@ -34,22 +34,24 @@
 .name {
     font-family: var(--font-display-bold);
     font-size: 1.25rem; /* 20px */
-    line-height: 2rem; /* 32px (Based on 1.5 rounded to 4px) */
+    /* Optimized line height for Ndot-57 display font at 20px */
+    line-height: 1.6rem; /* 25.6px, rounded to 1.6rem for better spacing */
     color: var(--accent-color);
     text-transform: uppercase;
-    letter-spacing: 0.1em; /* Uppercase tracking */
+    letter-spacing: var(--tracking-widest); /* 0.08em - consistent with uppercase tracking */
+    font-weight: var(--font-weight-bold);
 }
 
 .intro {
-    font-family: var(--typo-sectionHeading-font-family);
-    font-size: var(--typo-sectionHeading-font-size);
-    line-height: var(--typo-sectionHeading-line-height);
-    font-weight: var(--typo-sectionHeading-font-weight);
+    font-family: var(--font-body);
+    font-size: 1.125rem; /* 18px - Optimal for body text readability */
+    /* Optimized for NType-82 body font: 18px * 1.625 = 29.25px -> 30px = 1.875rem */
+    line-height: 1.875rem; /* 30px - Better readability for body text */
+    letter-spacing: var(--tracking-normal); /* Normal spacing for body text */
     color: var(--text-secondary);
-    max-width: 65ch;
-    letter-spacing: var(--typo-sectionHeading-letter-spacing);
-    text-transform: var(--typo-sectionHeading-text-transform);
+    max-width: 65ch; /* Optimal reading width */
     text-wrap: pretty;
+    font-weight: var(--font-weight-regular);
 }
 
 .highlight {

@@ -1,0 +1,67 @@
+{
+    "fonts": {
+      "body": {
+        "fontFamily": "NType82-Regular, sans-serif",
+        "fontSize": "1rem",
+        "fontWeight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "sectionHeading": {
+        "fontFamily": "NType82-Regular, sans-serif",
+        "fontSize": "1.5rem",
+        "fontWeight": 100,
+        "lineHeight": 1.65,
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "productHeading": {
+        "fontFamily": "Ndot-Regular, sans-serif",
+        "fontSize": "1.25rem",
+        "fontWeight": 55,
+        "lineHeight": 1,
+        "letterSpacing": "normal",
+        "textTransform": "lowercase"
+      },
+      "brandTitle": {
+        "fontFamily": "Ndot-Regular, sans-serif",
+        "fontSize": "1.25rem",
+        "fontWeight": 55,
+        "lineHeight": 1.35,
+        "letterSpacing": "normal",
+        "textTransform": "uppercase"
+      },
+      "footerNav": {
+        "fontFamily": "Ndot-Regular, sans-serif",
+        "fontSize": "2.5rem",
+        "fontWeight": 400,
+        "lineHeight": 1,
+        "letterSpacing": "normal",
+        "textTransform": "uppercase"
+      },
+      "uiLabel": {
+        "fontFamily": "LatteraMonoLL, sans-serif",
+        "fontSize": "0.6875rem",
+        "fontWeight": 400,
+        "lineHeight": 1.1,
+        "letterSpacing": "normal",
+        "textTransform": "uppercase"
+      },
+      "numericAccent": {
+        "fontFamily": "NType82-Headline, sans-serif",
+        "fontSize": "4.6875rem",
+        "fontWeight": 400,
+        "lineHeight": 1,
+        "textTransform": "none"
+      },
+      "smallAccent": {
+        "fontFamily": "NType82-Headline, sans-serif",
+        "fontSize": "0.6875rem",
+        "fontWeight": 400,
+        "lineHeight": 1,
+        "textTransform": "none"
+      }
+    }
+  }
+  

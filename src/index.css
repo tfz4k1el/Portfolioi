@@ -24,11 +24,6 @@
   src: url("./assets/fonts/Ndot57Caps-Regular.otf") format("opentype");
 }
 
-@font-face {
-  font-family: "NType82-Headline";
-  src: url("./assets/fonts/NType82-Headline.otf") format("opentype");
-}
-
 :root {
   /* Colors */
   --bg-color: #0c0c0c;
@@ -59,10 +54,13 @@
   --page-padding: var(--space-xl);
 
   /* Law of Optical Density - Tracking */
-  --tracking-tight: -0.02em;
-  --tracking-normal: 0em;
-  --tracking-wide: 0.01em;
-  --tracking-widest: 0.06em;
+  /* Display fonts: tighter for large sizes, wider for uppercase */
+  --tracking-tightest: -0.05em; /* Very large display (>48px) */
+  --tracking-tight: -0.03em; /* Large display (24-48px) */
+  --tracking-normal: 0em; /* Body text, normal sizes */
+  --tracking-wide: 0.02em; /* Small text, improved readability */
+  --tracking-widest: 0.08em; /* Uppercase text */
+  --tracking-caps: 0.1em; /* Caps font, tags */
 
   /* Law of Visual Weight - Dark Mode Adjustment */
   /* Reduced weights for dark backgrounds */
@@ -71,62 +69,9 @@
 
   /* Mono Adjustments */
   --mono-text-size: 0.875rem; /* 14px */
-  --mono-line-height: 1.25rem; /* 20px (Multiple of 4) */
-
-  /* Typography tokens from typo.json */
-  --typo-body-font-family: "NType-82", sans-serif;
-  --typo-body-font-size: 1rem;
-  --typo-body-font-weight: 400;
-  --typo-body-line-height: 1.4;
-  --typo-body-letter-spacing: normal;
-  --typo-body-text-transform: none;
-
-  --typo-sectionHeading-font-family: "NType-82", sans-serif;
-  --typo-sectionHeading-font-size: 1.5rem;
-  --typo-sectionHeading-font-weight: 100;
-  --typo-sectionHeading-line-height: 1.65;
-  --typo-sectionHeading-letter-spacing: normal;
-  --typo-sectionHeading-text-transform: none;
-
-  --typo-productHeading-font-family: "Ndot-55", sans-serif;
-  --typo-productHeading-font-size: 1.25rem;
-  --typo-productHeading-font-weight: 400; /* closest to 55 */
-  --typo-productHeading-line-height: 1;
-  --typo-productHeading-letter-spacing: normal;
-  --typo-productHeading-text-transform: lowercase;
-
-  --typo-brandTitle-font-family: "Ndot-55", sans-serif;
-  --typo-brandTitle-font-size: 1.25rem;
-  --typo-brandTitle-font-weight: 400; /* closest to 55 */
-  --typo-brandTitle-line-height: 1.35;
-  --typo-brandTitle-letter-spacing: normal;
-  --typo-brandTitle-text-transform: uppercase;
-
-  --typo-footerNav-font-family: "Ndot-55", sans-serif;
-  --typo-footerNav-font-size: 2.5rem;
-  --typo-footerNav-font-weight: 400;
-  --typo-footerNav-line-height: 1;
-  --typo-footerNav-letter-spacing: normal;
-  --typo-footerNav-text-transform: uppercase;
-
-  --typo-uiLabel-font-family: "Lettera-Mono", monospace;
-  --typo-uiLabel-font-size: 0.6875rem;
-  --typo-uiLabel-font-weight: 400;
-  --typo-uiLabel-line-height: 1.1;
-  --typo-uiLabel-letter-spacing: normal;
-  --typo-uiLabel-text-transform: uppercase;
-
-  --typo-numericAccent-font-family: "NType82-Headline", sans-serif;
-  --typo-numericAccent-font-size: 4.6875rem;
-  --typo-numericAccent-font-weight: 400;
-  --typo-numericAccent-line-height: 1;
-  --typo-numericAccent-text-transform: none;
-
-  --typo-smallAccent-font-family: "NType82-Headline", sans-serif;
-  --typo-smallAccent-font-size: 0.6875rem;
-  --typo-smallAccent-font-weight: 400;
-  --typo-smallAccent-line-height: 1;
-  --typo-smallAccent-text-transform: none;
+  --mono-line-height: 1.375rem; /* 22px (1.57x for better readability, rounded to 4px grid) */
+  --mono-letter-spacing: 0em; /* Monospace already has fixed spacing */
+  --mono-font-weight: 400;
 }
 
 * {
@@ -136,19 +81,20 @@
 body {
   background-color: var(--bg-color);
   color: var(--text-primary);
-  font-family: var(--typo-body-font-family);
-  font-size: var(--typo-body-font-size);
-  line-height: var(--typo-body-line-height);
-  font-weight: var(--typo-body-font-weight);
-  letter-spacing: var(--typo-body-letter-spacing);
-  text-transform: var(--typo-body-text-transform);
+  font-family: var(--font-body);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Law of Vertical Rhythm - Optimized for NType-82 body font */
+  font-size: 1rem; /* 16px */
+  line-height: 1.625rem; /* 26px (1.625x for optimal readability with NType-82) */
+  letter-spacing: var(--tracking-normal); /* Normal spacing for body text */
+  font-weight: var(--font-weight-regular);
 }
 
-/* Typography Defaults */
+/* Typography Defaults - Optimized for Ndot-55 display font */
 h1,
 h2,
 h3,
@@ -161,21 +107,34 @@ h6 {
   margin-top: 0;
   margin-bottom: var(--space-m);
 
-  /* Law of Optical Density */
+  /* Law of Optical Density - Display fonts need wider spacing for uppercase */
   letter-spacing: var(--tracking-widest); /* Uppercase = Wide */
 
-  /* Law of Vertical Rhythm: Ceiling Function */
-  /* Example: If font is 2rem (32px), LH target 48px. */
-  line-height: 1.1;
+  /* Law of Vertical Rhythm - Tighter line height for display fonts */
+  line-height: 1.15; /* Slightly more breathing room than 1.1 */
 }
 
-/* Headings > 24px (approx h1-h3) */
+/* Headings > 24px (approx h1-h3) - Large display text */
 h1,
 h2 {
-  letter-spacing: var(--tracking-tight); /* Large text = Tight */
+  letter-spacing: var(--tracking-tight); /* Large text = Tighter for better cohesion */
   text-transform: none; /* Reset if standard headings aren't CAPS */
+  line-height: 1.1; /* Very tight for large display text */
 }
-/* Re-apply CAPS if specific design calls for it, but rule says large headings tight */
+
+/* Medium headings (h3-h4) */
+h3,
+h4 {
+  letter-spacing: var(--tracking-normal); /* Normal spacing for medium sizes */
+  line-height: 1.2;
+}
+
+/* Small headings (h5-h6) */
+h5,
+h6 {
+  letter-spacing: var(--tracking-wide); /* Slightly wider for small uppercase */
+  line-height: 1.3;
+}
 
 a {
   color: inherit;
@@ -187,7 +146,8 @@ button {
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   cursor: pointer;
-  letter-spacing: var(--tracking-widest);
+  letter-spacing: var(--tracking-widest); /* Wide spacing for uppercase buttons */
+  line-height: 1.4; /* Good line height for button text */
 }
 
 /* Utilities */
@@ -206,23 +166,6 @@ button {
 /* Law of Data Integrity */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-/* Typography utility classes from typo.json */
-.numericAccent {
-  font-family: var(--typo-numericAccent-font-family);
-  font-size: var(--typo-numericAccent-font-size);
-  line-height: var(--typo-numericAccent-line-height);
-  font-weight: var(--typo-numericAccent-font-weight);
-  text-transform: var(--typo-numericAccent-text-transform);
-}
-
-.smallAccent {
-  font-family: var(--typo-smallAccent-font-family);
-  font-size: var(--typo-smallAccent-font-size);
-  line-height: var(--typo-smallAccent-line-height);
-  font-weight: var(--typo-smallAccent-font-weight);
-  text-transform: var(--typo-smallAccent-text-transform);
 }
 
 @media (max-width: 768px) {

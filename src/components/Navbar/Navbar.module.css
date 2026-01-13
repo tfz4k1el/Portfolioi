@@ -42,17 +42,19 @@
 }
 
 .navLink {
-    font-family: var(--typo-brandTitle-font-family);
-    font-size: var(--typo-brandTitle-font-size);
-    line-height: var(--typo-brandTitle-line-height);
-    font-weight: var(--typo-brandTitle-font-weight);
+    font-family: var(--font-display-bold);
+    font-size: 1rem; /* 16px */
+    /* Optimized for Ndot-57 display font at 16px - uppercase navigation */
+    line-height: 1.5rem; /* 24px - Good vertical rhythm */
     color: var(--text-primary);
     text-decoration: none;
-    text-transform: var(--typo-brandTitle-text-transform);
-    letter-spacing: var(--typo-brandTitle-letter-spacing);
-    padding: 0.5rem 0;
+    text-transform: uppercase;
+    /* Uppercase tracking - wider spacing for better readability */
+    letter-spacing: var(--tracking-widest); /* 0.08em */
+    padding: 0.5rem 0; /* 8px padding */
     transition: color 0.3s ease;
     position: relative;
+    font-weight: var(--font-weight-bold);
 }
 
 .navLink:hover {
