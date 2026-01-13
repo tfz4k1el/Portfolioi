@@ -4,37 +4,34 @@
     left: 0;
     right: 0;
     width: 100%;
-    padding: 1.5rem 2rem;
+    /* Law 1: 1.5rem = 24px (6 units), 2rem = 32px (8 units) */
+    padding: 1.5rem var(--space-l); /* 32px */
     background-color: transparent;
-    /* Initially transparent or same as bg */
     display: flex;
     justify-content: center;
-    /* Center content to make pill transition easier */
     align-items: center;
     z-index: 1000;
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    border-bottom: 1px solid transparent;
+    border-bottom: 1px solid transparent; /* 1px allowed for borders */
 }
 
 .scrolled {
-    top: 1rem;
+    top: var(--space-m); /* 16px */
     width: fit-content;
     min-width: 300px;
     margin: 0 auto;
     left: 0;
     right: 0;
-    /* Centering trick with absolute/fixed width */
-    padding: 0.75rem 2rem;
+    padding: 0.75rem var(--space-l); /* 0.75rem = 12px (3 units), 2rem = 32px */
     background-color: rgba(22, 22, 22, 0.85);
-    /* Slightly transparent card bg */
     backdrop-filter: blur(10px);
-    border-radius: 50px;
+    border-radius: 50px; /* Decorative pill shape, doesn't need strict grid alignment */
     border: 1px solid #333;
 }
 
 .navList {
     display: flex;
-    gap: 2rem;
+    gap: var(--space-l); /* 32px */
     list-style: none;
     margin: 0;
     padding: 0;
@@ -45,12 +42,14 @@
 }
 
 .navLink {
-    font-family: var(--font-display-bold);
-    font-size: 1rem;
+    font-family: var(--typo-brandTitle-font-family);
+    font-size: var(--typo-brandTitle-font-size);
+    line-height: var(--typo-brandTitle-line-height);
+    font-weight: var(--typo-brandTitle-font-weight);
     color: var(--text-primary);
     text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    text-transform: var(--typo-brandTitle-text-transform);
+    letter-spacing: var(--typo-brandTitle-letter-spacing);
     padding: 0.5rem 0;
     transition: color 0.3s ease;
     position: relative;

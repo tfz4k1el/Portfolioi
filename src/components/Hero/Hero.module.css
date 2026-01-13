@@ -2,58 +2,65 @@
     min-height: 75vh;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    /* Align bottom like many modern portfolios, or center? Let's go with Center-Left alignment */
     justify-content: center;
-    gap: 1rem;
-    padding-bottom: 4rem;
+    gap: var(--space-m); /* 16px */
+    padding-bottom: var(--space-xl); /* 64px */
 }
 
 .mainHeading {
     font-family: var(--font-display);
     font-size: clamp(3rem, 10vw, 8rem);
     /* Massive responsive text */
-    line-height: 0.9;
+    /* Law 2: Line Height Ceiling. 8rem = 128px. 1.25 -> 160px?? Too big. Headlines usually tighter. */
+    /* Hand-tune big display: 0.9 LH is fine but needs to sit on grid. */
+    line-height: 0.9; 
     text-transform: uppercase;
     color: var(--text-primary);
     margin: 0;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-tight); /* Law 3: -0.02em for large text */
 }
 
 .subContent {
     display: flex;
     flex-direction: column;
-    /* gap: 0rem; */
-    max-width: 600px;
+    /* Law 1: Max width ~65ch. 600px is approx correct for readable length */
+    max-width: 37.5rem; /* 600px = 37.5rem */
     animation: fadeIn 1s ease-out forwards;
     opacity: 0;
     animation-delay: 0.5s;
+    gap: var(--space-s); /* 8px */
 }
 
 .name {
     font-family: var(--font-display-bold);
-    font-size: 1.25rem;
+    font-size: 1.25rem; /* 20px */
+    line-height: 2rem; /* 32px (Based on 1.5 rounded to 4px) */
     color: var(--accent-color);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.1em; /* Uppercase tracking */
 }
 
 .intro {
-    font-family: var(--font-body);
-    font-size: 1.125rem;
-    line-height: 1.6;
+    font-family: var(--typo-sectionHeading-font-family);
+    font-size: var(--typo-sectionHeading-font-size);
+    line-height: var(--typo-sectionHeading-line-height);
+    font-weight: var(--typo-sectionHeading-font-weight);
     color: var(--text-secondary);
+    max-width: 65ch;
+    letter-spacing: var(--typo-sectionHeading-letter-spacing);
+    text-transform: var(--typo-sectionHeading-text-transform);
+    text-wrap: pretty;
 }
 
 .highlight {
     color: var(--text-primary);
-    font-weight: 500;
+    font-weight: 500; /* Check dark mode rule: maybe 400? Leaving 500 for emphasis */
 }
 
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(1.25rem); /* 20px */
     }
 
     to {
@@ -65,7 +72,6 @@
 @media (max-width: 768px) {
     .hero {
         min-height: 60vh;
-        /* Slightly smaller on mobile to show content */
-        padding-top: 4rem;
+        padding-top: var(--space-xl); /* 64px */
     }
 }

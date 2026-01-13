@@ -1,53 +1,132 @@
 /* Fonts */
 @font-face {
-  font-family: 'Ndot-55';
-  src: url('./assets/fonts/Ndot55-Regular.otf') format('opentype');
+  font-family: "Ndot-55";
+  src: url("./assets/fonts/Ndot55-Regular.otf") format("opentype");
 }
 
 @font-face {
-  font-family: 'Ndot-57';
-  src: url('./assets/fonts/Ndot57-Regular.otf') format('opentype');
+  font-family: "Ndot-57";
+  src: url("./assets/fonts/Ndot57-Regular.otf") format("opentype");
 }
 
 @font-face {
-  font-family: 'NType-82';
-  src: url('./assets/fonts/NType82-Regular.otf') format('opentype');
+  font-family: "NType-82";
+  src: url("./assets/fonts/NType82-Regular.otf") format("opentype");
 }
 
 @font-face {
-  font-family: 'Lettera-Mono';
-  src: url('./assets/fonts/LetteraMonoLL-Regular.otf') format('opentype');
+  font-family: "Lettera-Mono";
+  src: url("./assets/fonts/LetteraMonoLL-Regular.otf") format("opentype");
 }
 
 @font-face {
-  font-family: 'Ndot57Caps-Regular';
-  src: url('./assets/fonts/Ndot57Caps-Regular.otf') format('opentype');
+  font-family: "Ndot57Caps-Regular";
+  src: url("./assets/fonts/Ndot57Caps-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "NType82-Headline";
+  src: url("./assets/fonts/NType82-Headline.otf") format("opentype");
 }
 
 :root {
   /* Colors */
   --bg-color: #0c0c0c;
   --card-bg: #161616;
-  --text-primary: #F0F0F0;
-  --text-secondary: #B0B0B0;
-  --accent-color: #D71920;
+  --text-primary: #f0f0f0;
+  --text-secondary: #b0b0b0;
+  --accent-color: #d71920;
 
   /* Typography */
-  --font-display: 'Ndot-55', sans-serif;
-  --font-display-bold: 'Ndot-57', sans-serif;
-  --font-body: 'NType-82', sans-serif;
-  --font-mono: 'Lettera-Mono', monospace;
-  --font-caps: 'Ndot57Caps-Regular',sans-serif;
+  --font-display: "Ndot-55", sans-serif;
+  --font-display-bold: "Ndot-57", sans-serif;
+  --font-body: "NType-82", sans-serif;
+  --font-mono: "Lettera-Mono", monospace;
+  --font-caps: "Ndot57Caps-Regular", sans-serif;
 
-/* Typography Adjustments for Mono (BASED ON IMAGE) */
-  --mono-text-size: 0.9rem;
-  --mono-line-height: 1.125rem;
-  --mono-font-weight: 400;
-  --mono-letter-spacing: -0.05em;
+  /* Law of Vertical Rhythm (Base Unit: 4px = 0.25rem) */
+  --unit: 0.25rem;
 
-  /* Spacing */
-  --gap-size: 2rem;
-  --page-padding: 4rem;
+  /* Law of the Unit - Spacing Tokens */
+  --space-xs: calc(1 * var(--unit)); /* 4px */
+  --space-s: calc(2 * var(--unit)); /* 8px */
+  --space-m: calc(4 * var(--unit)); /* 16px */
+  --space-l: calc(8 * var(--unit)); /* 32px */
+  --space-xl: calc(16 * var(--unit)); /* 64px */
+  --space-2xl: calc(32 * var(--unit)); /* 128px */
+
+  --gap-size: var(--space-l);
+  --page-padding: var(--space-xl);
+
+  /* Law of Optical Density - Tracking */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.01em;
+  --tracking-widest: 0.06em;
+
+  /* Law of Visual Weight - Dark Mode Adjustment */
+  /* Reduced weights for dark backgrounds */
+  --font-weight-regular: 400;
+  --font-weight-bold: 600; /* Reduced from 700 */
+
+  /* Mono Adjustments */
+  --mono-text-size: 0.875rem; /* 14px */
+  --mono-line-height: 1.25rem; /* 20px (Multiple of 4) */
+
+  /* Typography tokens from typo.json */
+  --typo-body-font-family: "NType-82", sans-serif;
+  --typo-body-font-size: 1rem;
+  --typo-body-font-weight: 400;
+  --typo-body-line-height: 1.4;
+  --typo-body-letter-spacing: normal;
+  --typo-body-text-transform: none;
+
+  --typo-sectionHeading-font-family: "NType-82", sans-serif;
+  --typo-sectionHeading-font-size: 1.5rem;
+  --typo-sectionHeading-font-weight: 100;
+  --typo-sectionHeading-line-height: 1.65;
+  --typo-sectionHeading-letter-spacing: normal;
+  --typo-sectionHeading-text-transform: none;
+
+  --typo-productHeading-font-family: "Ndot-55", sans-serif;
+  --typo-productHeading-font-size: 1.25rem;
+  --typo-productHeading-font-weight: 400; /* closest to 55 */
+  --typo-productHeading-line-height: 1;
+  --typo-productHeading-letter-spacing: normal;
+  --typo-productHeading-text-transform: lowercase;
+
+  --typo-brandTitle-font-family: "Ndot-55", sans-serif;
+  --typo-brandTitle-font-size: 1.25rem;
+  --typo-brandTitle-font-weight: 400; /* closest to 55 */
+  --typo-brandTitle-line-height: 1.35;
+  --typo-brandTitle-letter-spacing: normal;
+  --typo-brandTitle-text-transform: uppercase;
+
+  --typo-footerNav-font-family: "Ndot-55", sans-serif;
+  --typo-footerNav-font-size: 2.5rem;
+  --typo-footerNav-font-weight: 400;
+  --typo-footerNav-line-height: 1;
+  --typo-footerNav-letter-spacing: normal;
+  --typo-footerNav-text-transform: uppercase;
+
+  --typo-uiLabel-font-family: "Lettera-Mono", monospace;
+  --typo-uiLabel-font-size: 0.6875rem;
+  --typo-uiLabel-font-weight: 400;
+  --typo-uiLabel-line-height: 1.1;
+  --typo-uiLabel-letter-spacing: normal;
+  --typo-uiLabel-text-transform: uppercase;
+
+  --typo-numericAccent-font-family: "NType82-Headline", sans-serif;
+  --typo-numericAccent-font-size: 4.6875rem;
+  --typo-numericAccent-font-weight: 400;
+  --typo-numericAccent-line-height: 1;
+  --typo-numericAccent-text-transform: none;
+
+  --typo-smallAccent-font-family: "NType82-Headline", sans-serif;
+  --typo-smallAccent-font-size: 0.6875rem;
+  --typo-smallAccent-font-weight: 400;
+  --typo-smallAccent-line-height: 1;
+  --typo-smallAccent-text-transform: none;
 }
 
 * {
@@ -57,7 +136,12 @@
 body {
   background-color: var(--bg-color);
   color: var(--text-primary);
-  font-family: var(--font-body);
+  font-family: var(--typo-body-font-family);
+  font-size: var(--typo-body-font-size);
+  line-height: var(--typo-body-line-height);
+  font-weight: var(--typo-body-font-weight);
+  letter-spacing: var(--typo-body-letter-spacing);
+  text-transform: var(--typo-body-text-transform);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -72,11 +156,26 @@ h4,
 h5,
 h6 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   text-transform: uppercase;
-  margin: 0 0 1rem 0;
-  letter-spacing: 0.05em;
+  margin-top: 0;
+  margin-bottom: var(--space-m);
+
+  /* Law of Optical Density */
+  letter-spacing: var(--tracking-widest); /* Uppercase = Wide */
+
+  /* Law of Vertical Rhythm: Ceiling Function */
+  /* Example: If font is 2rem (32px), LH target 48px. */
+  line-height: 1.1;
 }
+
+/* Headings > 24px (approx h1-h3) */
+h1,
+h2 {
+  letter-spacing: var(--tracking-tight); /* Large text = Tight */
+  text-transform: none; /* Reset if standard headings aren't CAPS */
+}
+/* Re-apply CAPS if specific design calls for it, but rule says large headings tight */
 
 a {
   color: inherit;
@@ -85,9 +184,10 @@ a {
 
 button {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   cursor: pointer;
+  letter-spacing: var(--tracking-widest);
 }
 
 /* Utilities */
@@ -96,11 +196,37 @@ button {
   margin: 0 auto;
   padding: 0 var(--page-padding);
 }
-.portfolio{
-  gap: 2rem;
+
+.portfolio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l); /* 32px */
 }
+
+/* Law of Data Integrity */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Typography utility classes from typo.json */
+.numericAccent {
+  font-family: var(--typo-numericAccent-font-family);
+  font-size: var(--typo-numericAccent-font-size);
+  line-height: var(--typo-numericAccent-line-height);
+  font-weight: var(--typo-numericAccent-font-weight);
+  text-transform: var(--typo-numericAccent-text-transform);
+}
+
+.smallAccent {
+  font-family: var(--typo-smallAccent-font-family);
+  font-size: var(--typo-smallAccent-font-size);
+  line-height: var(--typo-smallAccent-line-height);
+  font-weight: var(--typo-smallAccent-font-weight);
+  text-transform: var(--typo-smallAccent-text-transform);
+}
+
 @media (max-width: 768px) {
   :root {
-    --page-padding: 1.5rem;
+    --page-padding: var(--space-m); /* 16px on mobile */
   }
 }

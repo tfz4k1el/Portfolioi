@@ -1,10 +1,10 @@
 .card {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: var(--space-m); /* 16px */
     width: 90%;
     position: relative;
-    padding: 1rem; /* Space for brackets */
+    padding: var(--space-m); /* 16px */
     background:
         linear-gradient(to right, #fff 2px, transparent 2px) 0 0,
         linear-gradient(to bottom, #fff 2px, transparent 2px) 0 0,
@@ -19,11 +19,13 @@
 }
 
 .cardHeader {
-    font-family: var(--font-display);
-    font-size: 0.9rem;
+    font-family: var(--typo-uiLabel-font-family);
+    font-size: var(--typo-uiLabel-font-size);
+    line-height: var(--typo-uiLabel-line-height);
+    font-weight: var(--typo-uiLabel-font-weight);
     color: var(--accent-color);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    text-transform: var(--typo-uiLabel-text-transform);
+    letter-spacing: var(--typo-uiLabel-letter-spacing);
 }
 
 .imageContainer {
@@ -31,7 +33,6 @@
     aspect-ratio: 1 / 1;
     overflow: hidden;
     background-color: var(--card-bg);
-    /* Optional: subtle border or effect */
 }
 
 .image {
@@ -40,47 +41,56 @@
     object-fit: cover;
     display: block;
     transition: transform 0.5s ease;
-    filter: grayscale(100%);
-    /* Nothing style: Monochrome images by default? */
 }
 
 .card:hover .image {
     transform: scale(1.05);
-    filter: grayscale(0%);
-    /* Color on hover */
 }
 
 .content {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-m); /* 16px (Group) */
 }
 
 .title {
-    font-family: var(--font-display-bold);
-    font-size: 1.25rem;
+    font-family: var(--typo-productHeading-font-family);
+    font-size: var(--typo-productHeading-font-size);
+    line-height: var(--typo-productHeading-line-height);
+    font-weight: var(--typo-productHeading-font-weight);
     color: var(--text-primary);
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-s);
+    letter-spacing: var(--typo-productHeading-letter-spacing);
+    text-transform: var(--typo-productHeading-text-transform);
 }
 
 .meta {
-    font-family: var(--font-mono);
-    /* Technical font for meta */
-    font-size: 0.85rem;
-    line-height: 1.5;
+    font-family: var(--typo-uiLabel-font-family);
+    font-size: var(--typo-uiLabel-font-size);
+    line-height: var(--typo-uiLabel-line-height);
+    font-weight: var(--typo-uiLabel-font-weight);
     color: var(--text-secondary);
+    letter-spacing: var(--typo-uiLabel-letter-spacing);
+    font-variant-numeric: tabular-nums;
 }
 
 .metaLabel {
-    font-weight: 700;
+    font-weight: var(--typo-uiLabel-font-weight);
     color: var(--text-primary);
+    text-transform: var(--typo-uiLabel-text-transform);
 }
 
 .description {
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-family: var(--typo-body-font-family);
+    font-size: var(--typo-body-font-size);
+    line-height: var(--typo-body-line-height);
+    font-weight: var(--typo-body-font-weight);
     color: var(--text-secondary);
+    letter-spacing: var(--typo-body-letter-spacing);
+    text-transform: var(--typo-body-text-transform);
     text-align: justify;
+    max-width: 65ch;
+    text-wrap: pretty;
 }
